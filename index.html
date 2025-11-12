@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu é o meu melhor pedaço</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at bottom, #1a001a, #000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: #ffd6f0;
+    }.rose {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.petal {
+  position: absolute;
+  width: 120px;
+  height: 80px;
+  background: linear-gradient(135deg, #ff4da6, #b30059);
+  border-radius: 50% 50% 0 0;
+  transform-origin: bottom center;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.petal:hover {
+  transform: scale(1.2) rotate(var(--rotate));
+  box-shadow: 0 0 20px #ff66b3;
+}
+
+.text-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 230, 245, 0.1);
+  border: 1px solid rgba(255, 230, 245, 0.2);
+  padding: 15px 20px;
+  border-radius: 20px;
+  text-align: center;
+  width: 220px;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  font-size: 15px;
+  color: #ffdff7;
+}
+
+.petal.active .text-box {
+  opacity: 1;
+}
+
+.center-text {
+  position: absolute;
+  text-align: center;
+  width: 220px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffe6fa;
+  text-shadow: 0 0 10px #ffb3d9;
+}
+
+  </style>
+</head>
+<body>
+  <div class="rose" id="rose"></div>  <script>
+    const texts = [
+      'Sabe, tem dias que o mundo fica meio pesado… e hoje parece um desses.',
+      'E por mais que eu não saiba o que dizer pra deixar tudo leve, eu só penso em ti.',
+      'Porque de algum jeito, tu tem esse dom de acalmar até quando não fala nada.',
+      'Eu não quero forçar sorriso, nem te encher de conselhos — só quero que tu saiba que eu tô aqui.',
+      'Se tu quiser conversar, eu escuto. Se quiser silêncio, eu fico quieto contigo.',
+      'Eu só quero ser alguém que faz tu se sentir segura, mesmo quando o dia tá estranho.',
+      'Mas tem algo que eu preciso te dizer de verdade… Eu tenho medo de te perder, sim. Tenho medo, porque eu mudei por ti.',
+      'Eu mudei demais. Eu não sou mais o mesmo — antes eu era frio, não ligava pra nada, achava que nada me atingia. Mas tu me fez sentir. Tu me fez querer que as coisas dessem certo.',
+      'E todas as vezes que eu digo “eu te amo”, é porque eu realmente amo. Eu já me senti muito sozinho, e às vezes ainda me sinto… inseguro, insuficiente. Mas o que mais pesa é o medo de te perder.',
+      'Porque eu não sei como seria sem ti. Pode parecer exagero, mas é real. Eu te amo com tudo o que sou — com o sangue, com a alma, com a vida. E eu faria de tudo por ti.',
+      'Tu virou o meu porto, o meu descanso. A pessoa que eu quero cuidar, ouvir, proteger, ver sorrir.',
+      'Então, por favor, cuida de ti. E lembra que eu tô aqui — não só por costume, mas porque te amo. E porque tu é, de verdade, o meu melhor pedaço.'
+    ];
+
+    const rose = document.getElementById('rose');
+
+    texts.forEach((text, i) => {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      const angle = (360 / texts.length) * i;
+      petal.style.setProperty('--rotate', `${angle}deg`);
+      petal.style.transform = `rotate(${angle}deg) translateY(-120px)`;
+
+      const box = document.createElement('div');
+      box.classList.add('text-box');
+      box.textContent = text;
+
+      petal.appendChild(box);
+      petal.addEventListener('click', () => {
+        document.querySelectorAll('.petal').forEach(p => p.classList.remove('active'));
+        petal.classList.add('active');
+      });
+
+      rose.appendChild(petal);
+    });
+
+    const center = document.createElement('div');
+    center.classList.add('center-text');
+    center.textContent = 'Tu é o meu melhor pedaço';
+    rose.appendChild(center);
+  </script></body>
+</html>
